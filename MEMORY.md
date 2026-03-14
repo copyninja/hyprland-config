@@ -14,21 +14,23 @@
 - [x] Autostart services (Waybar, Hypridle, SWWW, Polkit) configured.
 - [x] Input rules (Caps/Ctrl swap) verified.
 - [x] Core utilities (Waybar) configured.
-- [x] SWWW (Wallpaper) and Hyprlock configured.
+- [x] Hyprpaper (Wallpaper) configured with KDE Next (5120x2880).
 - [x] Polkit agent for privileged operations integrated.
-- [x] Session wrapper (ssh-agent/gpg-agent) and Environment Variables drafted.
+- [x] SSH Agent configured via `gpg-agent` (Debian/GDM3 integrated).
 - [x] Configuration deployed to ~/.config/
+
 ## 3. Configuration Artifacts
 - **Work Directory:** `./hypr-config-draft/`
 - **Draft Configs:**
     - `hyprland.conf`: SUPER-based keybindings; includes toolkit environment variables and fullscreen/maximize controls.
-    - `start-hyprland.sh`: Session wrapper for `ssh-agent` and `gpg-agent`.
-    - `install_utils.sh`: Script to install missing Debian packages (waybar, swww, etc.).
+    - `hyprpaper.conf`: Points to `/usr/share/wallpapers/Next/contents/images/5120x2880.png`.
     - `waybar/config`: Performance-conscious bar for i5-7200U.
 ...
     - `waybar/style.css`: Minimalist semi-transparent theme.
     - `hyprlock.conf`: Minimalist lock screen with blurred screenshot background.
     - `hypridle.conf`: Idle management (lock at 5m, DPMS off at 5.5m, suspend at 30m).
+- **Session Management:** 
+    - GDM3 is used as the display manager; session handles `ssh-agent` via `gpg-agent` integration.
 - **Hardware Tweaks:** 
     - Display: 1920x1080 (assumed), Scaling: 1.0.
     - Touchpad: Natural scroll enabled, Tap-to-click enabled.
