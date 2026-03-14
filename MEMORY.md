@@ -11,17 +11,24 @@
 - [x] Initial GEMINI.md system prompt defined.
 - [x] Hardware/Environment inspection completed.
 - [x] Base `hyprland.conf` generated (SUPER-only bindings).
-- [ ] Input rules (Caps/Ctrl swap) verified.
+- [x] Autostart services (Waybar, Hypridle, SWWW, Polkit) configured.
+- [x] Input rules (Caps/Ctrl swap) verified.
 - [x] Core utilities (Waybar) configured.
-- [ ] SWWW (Wallpaper) and Hyprlock configured.
-- [ ] Polkit agent for privileged operations integrated.
-
+- [x] SWWW (Wallpaper) and Hyprlock configured.
+- [x] Polkit agent for privileged operations integrated.
+- [x] Session wrapper (ssh-agent/gpg-agent) and Environment Variables drafted.
+- [x] Configuration deployed to ~/.config/
 ## 3. Configuration Artifacts
 - **Work Directory:** `./hypr-config-draft/`
 - **Draft Configs:**
-    - `hyprland.conf`: SUPER-based keybindings to avoid Doom Emacs conflicts.
+    - `hyprland.conf`: SUPER-based keybindings; includes toolkit environment variables and fullscreen/maximize controls.
+    - `start-hyprland.sh`: Session wrapper for `ssh-agent` and `gpg-agent`.
+    - `install_utils.sh`: Script to install missing Debian packages (waybar, swww, etc.).
     - `waybar/config`: Performance-conscious bar for i5-7200U.
+...
     - `waybar/style.css`: Minimalist semi-transparent theme.
+    - `hyprlock.conf`: Minimalist lock screen with blurred screenshot background.
+    - `hypridle.conf`: Idle management (lock at 5m, DPMS off at 5.5m, suspend at 30m).
 - **Hardware Tweaks:** 
     - Display: 1920x1080 (assumed), Scaling: 1.0.
     - Touchpad: Natural scroll enabled, Tap-to-click enabled.
@@ -37,3 +44,5 @@
 - *Note:* User is a daily rice eater and prefers stability; ensure Debian-stable compatible package names are used in all scripts.
 - *Service Note:* Pipewire/Wireplumber are already configured and running.
 - *Emacs Note:* Doom Emacs user; ensured all WM bindings use SUPER key to prevent Alt/Ctrl shadowing.
+- *Polkit Note:* Using KDE agent as default; path set to standard Debian location.
+- *Agent Note:* `start-hyprland.sh` ensures `ssh-agent` and `gpg-agent` are available for Doom Emacs/Git.
