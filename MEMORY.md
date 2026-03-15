@@ -1,15 +1,16 @@
 # Session Memory: Hyprland Configuration
 
 ## Status
-- **Hyprland:** Core configuration draft created in `hypr-config-draft/`.
-- **Wallpaper:** `hyprpaper.conf` deployed to `~/.config/hypr/` using the new block-based format.
-- **Environment:** Fixed. Stale lock files cleared, `$HYPRLAND_INSTANCE_SIGNATURE` synced, and `hyprctl` utilities now responsive.
-- **Input:** ThinkPad TrackPoint/Touchpad detected; `ctrl:nocaps` confirmed active.
-- **Performance:** "Anti-gravity" optimizations applied (blur/animations disabled).
+- **Hyprland:** Custom session wrapper `start-hyprland.sh` deployed via `/usr/share/wayland-sessions/hyprland-custom.desktop`.
+- **GPG/SSH Agent:** Integrated via `gpgconf --list-dirs agent-ssh-socket` in the session wrapper for seamless `ssh-add` support.
+- **Wallpaper:** `hyprpaper.conf` deployed with resource-saving tweaks (`ipc = false`).
+- **Environment:** SDDM configured to offer "Hyprland (Custom)" session.
 
 ## Key Artifacts
-- `hypr-config-draft/hyprland.conf`: Draft config for ThinkPad E470.
-- `hypr-config-draft/waybar/`: Status bar configuration.
+- `hypr-config-draft/start-hyprland.sh`: Session wrapper with `gpg-agent` + `dbus-run-session` initialization.
+- `hypr-config-draft/hyprland-custom.desktop`: Desktop entry for SDDM integration.
+- `hypr-config-draft/hyprland.conf`: Core compositor settings.
+- `hypr-config-draft/waybar/`: Performance-tuned status bar.
 
 ## Hardware Notes
 - **CPU:** Intel i5-7200U (minimalist config required).
