@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Hyprland (Custom)
 Comment=An intelligent dynamic tiling Wayland compositor with custom agent startup
-Exec=/home/vasudev/Documents/personal/gemini-cli-projects/hyprland-config/hypr-config-draft/start-hyprland.sh
+Exec=/home/vasudev/.local/bin/start-hyprland.sh
 Type=Application
 DesktopName=Hyprland
 Keywords=wm;tiling

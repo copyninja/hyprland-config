@@ -1,16 +1,17 @@
 # Session Memory: Hyprland Configuration
 
 ## Status
-- **Hyprland:** Custom session wrapper `start-hyprland.sh` deployed via `/usr/share/wayland-sessions/hyprland-custom.desktop`.
-- **GPG/SSH Agent:** Integrated via `gpgconf --list-dirs agent-ssh-socket` in the session wrapper for seamless `ssh-add` support.
-- **Wallpaper:** `hyprpaper.conf` deployed with resource-saving tweaks (`ipc = false`).
-- **Environment:** SDDM configured to offer "Hyprland (Custom)" session.
+- **Hyprland:** **Fully Deployed** custom session. Available in SDDM as "Hyprland (Custom)".
+- **GPG/SSH Agent:** Fixed "Invalid key length" error in `ssh-add -l`. Pinentry confirmed working via environment sync.
+- **Wallpaper:** `hyprpaper.conf` deployed to `~/.config/hypr/`.
+- **Environment:** Session wrapper updated for D-Bus/systemd sync and deployed to `~/.local/bin/`.
 
 ## Key Artifacts
-- `hypr-config-draft/start-hyprland.sh`: Session wrapper with `gpg-agent` + `dbus-run-session` initialization.
-- `hypr-config-draft/hyprland-custom.desktop`: Desktop entry for SDDM integration.
-- `hypr-config-draft/hyprland.conf`: Core compositor settings.
-- `hypr-config-draft/waybar/`: Performance-tuned status bar.
+- `~/.gnupg/sshcontrol`: Updated to disable legacy key.
+- `~/.local/bin/start-hyprland.sh`: Session wrapper (Active).
+- `~/.config/hypr/`: Core configuration directory (Active).
+- `~/.config/waybar/`: Status bar configuration (Active).
+- `/usr/share/wayland-sessions/hyprland-custom.desktop`: Desktop entry (Active).
 
 ## Hardware Notes
 - **CPU:** Intel i5-7200U (minimalist config required).
@@ -21,4 +22,4 @@
 ## Next Steps
 1. Finalize `waybar` configuration (confirming font-awesome icons).
 2. Set up `hyprlock` (lockscreen) and `hypridle`.
-3. Deploy drafts to `~/.config/hypr/`.
+3. Deploy drafts to `~/.config/hypr/` once confirmed.
