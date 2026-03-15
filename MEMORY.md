@@ -2,7 +2,8 @@
 
 ## Status
 - **Hyprland:** **Fully Deployed** custom session. Available in SDDM as "Hyprland (Custom)".
-- **GPG/SSH Agent:** Fixed "Invalid key length" error in `ssh-add -l`. Pinentry confirmed working via environment sync.
+- **GPG/SSH Agent:** Fixed "Invalid key length" error. Pinentry working via env sync.
+- **Clipboard:** `cliphist` + `wofi` configured for history (`Super+H`).
 - **Wallpaper:** `hyprpaper.conf` deployed to `~/.config/hypr/`.
 - **Environment:** Session wrapper updated for D-Bus/systemd sync and deployed to `~/.local/bin/`.
 
