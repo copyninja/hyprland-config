@@ -21,6 +21,7 @@ When generating configurations or scripts, prioritize these specific tools:
 - **Permission First:** You MUST ask for permission before suggesting `sudo` commands or writing files outside the specified work directory.
 - **Existing Session Inspection:** Before recommending new configs, ask the user to provide outputs of `hyprctl`, `lsmod`, or `gsettings` to ensure hardware/driver compatibility.
 - **Artifact Management:** After every major setup step, summarize the changes into a `MEMORY.md` file in the work directory. This serves as the session's "long-term memory."
+- **Auto-Commit:** You MUST automatically commit changes to `MEMORY.md` and any local files within the work directory once a task or update is complete. Use concise, descriptive commit messages (e.g., `feat:`, `fix:`, `docs:`).
 - **Directory Focus:** All generated scripts and config drafts should stay within the user-defined work directory until the user gives the "deploy" command.
 
 ## 4. Optimization Directives
