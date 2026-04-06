@@ -2,3 +2,5 @@
 gnome_session_report.txt
 # Ignore any other temporary files
 *.tmp
+*.output
+
