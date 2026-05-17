@@ -1,0 +1,6 @@
+[Unit]
+Description=Lightweight Hyprland Resource Telemetry
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/hypr-telemetry.sh

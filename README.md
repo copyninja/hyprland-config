@@ -83,6 +83,39 @@ animations {
 ### 4. Waybar High-Frequency Updates
 On systems with plenty of RAM/CPU, you can decrease the update interval for modules like CPU and Memory in `waybar/config` for real-time monitoring (e.g., set `"interval": 1`).
 
+## 📊 Resource Monitoring (Telemetry)
+To monitor how this configuration performs on your hardware over time, a lightweight telemetry system is included:
+
+### 1. Deployment
+1. Copy the telemetry script:
+   `cp ./hypr-config-draft/hypr-telemetry.sh ~/.local/bin/ && chmod +x ~/.local/bin/hypr-telemetry.sh`
+2. Install systemd user units:
+   `mkdir -p ~/.config/systemd/user/`
+   `cp ./hypr-config-draft/systemd/hypr-telemetry.* ~/.config/systemd/user/`
+3. Enable and start the timer:
+   `systemctl --user daemon-reload`
+   `systemctl --user enable --now hypr-telemetry.timer`
+
+### 2. Analysis
+- Logs are stored in **JSON format** at `~/.cache/hypr-telemetry.log`.
+- Share this log after 24-48 hours of normal usage for a performance audit.
+
+## 🔋 Battery Notifications
+A dedicated monitoring system ensures you're never caught off-guard by a low battery.
+
+### 1. Setup
+1. Copy the monitor script:
+   `cp ./hypr-config-draft/battery-notify.sh ~/.local/bin/ && chmod +x ~/.local/bin/battery-notify.sh`
+2. Install systemd user units:
+   `cp ./hypr-config-draft/systemd/battery-notify.* ~/.config/systemd/user/`
+3. Enable the check (runs every 2 minutes):
+   `systemctl --user daemon-reload`
+   `systemctl --user enable --now battery-notify.timer`
+
+### 2. Thresholds
+- **Low**: 20% (Normal notification)
+- **Critical**: 10% (Critical notification, requires manual dismissal)
+
 ## 🛠 Scaling for High-Performance Workstations
 If moving this configuration to a more powerful machine (e.g., Ryzen 9, 32GB+ RAM, 4K Monitor), consider these adjustments:
 
