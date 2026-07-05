@@ -14,9 +14,10 @@
 - **Monitoring:** Optimized telemetry system (`hypr-telemetry.sh`) verified. Self-reporting spikes eliminated; logs now accurately reflect system load (Firefox/WebExtensions identified as primary consumers).
 - **Notifications:** Low battery notification system (`battery-notify.sh`) drafted with systemd timer integration. `mako` added to autostart.
 - **Ibus Integration:** `ibus-daemon` and necessary environment variables added to `hyprland.conf` draft. `Super+Space` verified for input switching.
+- **Media Controls:** Keybindings for screen brightness control (`brightnessctl`) and volume adjustment/mute (`wpctl`) configured in the Hyprland draft.
 
 ## Next Steps
-1. Deploy new drafts using `deploy_configs.sh`.
+1. Deploy new drafts using `./deploy_configs.sh`.
 2. Verify `mako` is installed on the system (`sudo apt install mako-notifier`).
 3. Verify `ibus` and desired input engines (e.g., `ibus-m17n`, `ibus-libpinyin`) are installed.
 

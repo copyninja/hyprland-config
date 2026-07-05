@@ -30,6 +30,9 @@ The `MainMod` is set to **SUPER** (Windows Key).
 | `Super + Arrow Keys` | Move Focus |
 | `Super + 1-5` | Switch Workspaces |
 | `Super + M` | Exit Hyprland |
+| `XF86MonBrightnessUp/Down` | Adjust Screen Brightness |
+| `XF86AudioRaise/LowerVolume` | Adjust Audio Volume |
+| `XF86AudioMute` | Mute/Unmute Audio |
 
 ##  Bluetooth Management
 - **Status Bar**: Left-click the Bluetooth icon to power ON, right-click to power OFF.
