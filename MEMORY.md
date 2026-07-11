@@ -4,7 +4,7 @@
 - **Hyprland:** **Fully Deployed** custom session. Manual lock (Super+L) added. Fixed warnings for deprecated `dwindle:pseudotile` and updated `togglesplit` dispatcher to `layoutmsg, togglesplit` for Hyprland v0.55+.
 - **GPG/SSH Agent:** Fixed "Invalid key length" error. Pinentry working via env sync.
 - **Clipboard:** `cliphist` + `wofi` configured for history (`Super+H`).
-- **Wallpaper:** `hyprpaper.conf` deployed and active.
+- **Wallpaper:** `hyprpaper.conf` configured to use rasterized SVG (`wallpaper.png`) from the active Debian theme (`ceratopsian-theme`) since `hyprpaper` does not support SVG format directly.
 - **Environment:** Session wrapper updated for D-Bus/systemd sync and deployed to `~/.local/bin/`.
 - **Idle/Lock:** `hypridle` + `hyprlock` fully configured and active.
 - **Screenshots:** `grim` + `slurp` + `wl-copy` configured. `Print` (full) and `Super+Shift+S` (area) added.
