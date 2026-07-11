@@ -24,6 +24,7 @@ cp $DRAFT_DIR/waybar/style.css $WAYBAR_DIR/style.css
 echo "Reloading configurations..."
 hyprctl reload
 pkill -USR2 waybar || (pkill waybar; waybar &)
+pkill hyprpaper; hyprpaper &
 
 echo "--- Deployment Complete ---"
 echo "Note: Super+L should now lock your screen."
