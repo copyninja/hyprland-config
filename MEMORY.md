@@ -1,7 +1,7 @@
 # Session Memory: Hyprland Configuration
 
 ## Status
-- **Hyprland:** **Fully Deployed** custom session. Manual lock (Super+L) added.
+- **Hyprland:** **Fully Deployed** custom session. Manual lock (Super+L) added. Fixed warnings for deprecated `dwindle:pseudotile` and updated `togglesplit` dispatcher to `layoutmsg, togglesplit` for Hyprland v0.55+.
 - **GPG/SSH Agent:** Fixed "Invalid key length" error. Pinentry working via env sync.
 - **Clipboard:** `cliphist` + `wofi` configured for history (`Super+H`).
 - **Wallpaper:** `hyprpaper.conf` deployed and active.
