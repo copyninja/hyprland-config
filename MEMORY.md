@@ -7,7 +7,7 @@
 - **Wallpaper:** `hyprpaper.conf` configured to use rasterized SVG (`wallpaper.png`) from the active Debian theme (`ceratopsian-theme`) since `hyprpaper` does not support SVG format directly.
 - **Environment:** Session wrapper updated for D-Bus/systemd sync and deployed to `~/.local/bin/`.
 - **Idle/Lock:** `hypridle` + `hyprlock` fully configured and active.
-- **Screenshots:** `grim` + `slurp` + `wl-copy` configured. `Print` (full) and `Super+Shift+S` (area) added.
+- **Screenshots:** Configured custom helper script `screenshot.sh` saving to `~/Pictures/Screenshots/`, copying to clipboard via `wl-copy`, and sending a desktop notification with preview. Keybinds updated for `Print`, `Super+Print`, and `Super+Shift+S`.
 - **Bluetooth:** `waybar` integration added. `bluetooth-menu.sh` created for device management.
 - **Documentation:** `README.md` created with keybindings and feature overview.
 - **Workspace Rules:** Alacritty (WS1), Firefox (WS2), and Emacs (WS4) rules applied.

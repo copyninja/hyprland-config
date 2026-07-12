@@ -20,6 +20,12 @@ cp $DRAFT_DIR/*.png $CONFIG_DIR/ 2>/dev/null || true
 cp $DRAFT_DIR/waybar/config $WAYBAR_DIR/config
 cp $DRAFT_DIR/waybar/style.css $WAYBAR_DIR/style.css
 
+# Deploy scripts to ~/.local/bin/
+echo "Deploying scripts to ~/.local/bin/..."
+mkdir -p ~/.local/bin
+cp $DRAFT_DIR/*.sh ~/.local/bin/
+chmod +x ~/.local/bin/*.sh
+
 # Reload Hyprland and Waybar
 echo "Reloading configurations..."
 hyprctl reload
