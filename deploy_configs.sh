@@ -15,7 +15,8 @@ cp -r $WAYBAR_DIR/* ~/backup_hypr_$(date +%Y%m%d_%H%M%S)/ 2>/dev/null
 
 # Copy drafts
 echo "Deploying drafts..."
-cp $DRAFT_DIR/*.conf $CONFIG_DIR/
+cp $DRAFT_DIR/*.conf $CONFIG_DIR/ 2>/dev/null || true
+cp $DRAFT_DIR/*.lua $CONFIG_DIR/ 2>/dev/null || true
 cp $DRAFT_DIR/*.png $CONFIG_DIR/ 2>/dev/null || true
 cp $DRAFT_DIR/waybar/config $WAYBAR_DIR/config
 cp $DRAFT_DIR/waybar/style.css $WAYBAR_DIR/style.css
