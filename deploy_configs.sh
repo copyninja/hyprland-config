@@ -29,7 +29,7 @@ chmod +x ~/.local/bin/*.sh
 
 # Reload Hyprland and Waybar
 echo "Reloading configurations..."
-hyprctl reload
+hyprctl -i 0 reload 2>/dev/null || hyprctl reload || true
 pkill -USR2 waybar || (pkill waybar; waybar &)
 pkill hyprpaper; hyprpaper &
 
