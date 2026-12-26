@@ -188,11 +188,16 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
--- Workspace Navigation (1-5)
-for i = 1, 5 do
-    hl.bind(mainMod .. " + " .. i,         hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+-- Workspace Navigation (1-10, plus dynamic e+1/e-1 and empty)
+for i = 1, 10 do
+    local key = i % 10 -- 10 maps to key 0
+    hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
+hl.bind(mainMod .. " + bracketright", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + bracketleft",  hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + N",            hl.dsp.focus({ workspace = "empty" }))
+hl.bind(mainMod .. " + SHIFT + N",    hl.dsp.window.move({ workspace = "empty" }))
 
 -- Mouse Window Actions (Drag / Resize)
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
