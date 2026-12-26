@@ -165,17 +165,19 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("wofi --show drun"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
--- Brightness Controls (brightnessctl)
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
+local home = os.getenv("HOME")
 
--- Volume & Mute Controls (wpctl)
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
+-- Brightness Controls (brightnessctl + mako OSD)
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(home .. "/.local/bin/osd-notify.sh bright-up"),   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(home .. "/.local/bin/osd-notify.sh bright-down"), { locked = true, repeating = true })
+
+-- Volume & Mute Controls (wpctl + mako OSD)
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(home .. "/.local/bin/osd-notify.sh vol-up"),   { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(home .. "/.local/bin/osd-notify.sh vol-down"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd(home .. "/.local/bin/osd-notify.sh vol-mute"), { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd(home .. "/.local/bin/osd-notify.sh mic-mute"), { locked = true, repeating = true })
 
 -- Screenshots
-local home = os.getenv("HOME")
 hl.bind("Print",                   hl.dsp.exec_cmd(home .. "/.local/bin/screenshot.sh"))
 hl.bind(mainMod .. " + Print",     hl.dsp.exec_cmd(home .. "/.local/bin/screenshot.sh --area"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(home .. "/.local/bin/screenshot.sh --area"))
