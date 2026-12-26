@@ -7,8 +7,8 @@
 - **Keybindings & Dispatchers:** Confirmed all bindings active via `hyprctl binds`: Foot terminal (`Super+Return`), Emacsclient (`Super+E`), lock session (`Super+L`), cliphist (`Super+H`), kill active (`Super+Q`), toggle split (`Super+J`), workspaces 1-5, and multimedia/brightness keys.
 - **Autostart & Daemons:** `hl.on("hyprland.start", ...)` hooks configured for polkit, mako, waybar, hypridle, hyprpaper, cliphist, and ibus-daemon.
 - **Deployment Script:** `deploy_configs.sh` updated and executed, creating safety backup in `~/backup_hypr_*` and syncing Lua drafts cleanly.
-- **Volume & Brightness Feedback (Draft):** Added `hypr-config-draft/osd-notify.sh` for replacing `mako` OSD notifications via `notify-send`, wired media/brightness keys (plus `XF86AudioMicMute` and 100% volume cap) in `hypr-config-draft/hyprland.lua`, and added the `wireplumber` module to `hypr-config-draft/waybar/config` and `waybar/style.css`. Pending user `deploy` command.
+- **Volume & Brightness Feedback (Deployed):** Added `osd-notify.sh` (deployed to `~/.local/bin/osd-notify.sh`) for replacing `mako` OSD notifications via `notify-send`, wired media/brightness keys (plus `XF86AudioMicMute` and 100% volume cap) in `hyprland.lua`, and added the `wireplumber` module to Waybar (`waybar/config` & `waybar/style.css`). Deployed via `deploy_configs.sh` (backup in `~/backup_hypr_20261226_112001`), verified `hyprctl -i 0 configerrors` empty and `waybar` running.
 
 ## Next Steps
-- Run `./deploy_configs.sh` when ready to deploy the updated Waybar, Hyprland Lua, and `osd-notify.sh` drafts.
+- Continue using the system; test volume/mute/brightness keys for Waybar and `mako` OSD feedback.
 
